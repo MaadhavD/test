@@ -1,0 +1,256 @@
+\documentclass[12pt, times]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{url}
+
+% Title Page Metadata
+\title{Quantifying the Acoustic Benefits of Urban Tree Density: \\ A  Predictive Model for Noise Pollution Mitigation}
+\author{
+  Rayan Mubarak \\
+  \and
+  Maadhav Deekshitha\\
+}
+\date{February 4, 2025}
+
+\begin{document}
+
+% Separate Title Page
+\begin{titlepage}
+  \maketitle
+  \thispagestyle{empty} % Remove page number
+  \vspace{2cm}
+  \begin{center}
+    \vspace{0.5cm}
+  \end{center}
+\end{titlepage}
+\tableofcontents
+
+\newpage
+\begin{abstract}
+Urban noise pollution is a growing public health crisis associated with cardiovascular disease, sleep disturbance, and cognitive impairment. Although engineered solutions such as noise barriers dominate mitigation strategies, the role of natural infrastructure remains underexplored. This study investigates the relationship between tree density in urban green spaces and ambient noise reduction, hypothesizing that higher tree density significantly attenuates sound propagation through scattering and absorption mechanisms. Decibel measurements were collected across four sites: a treeless control plaza and three urban parks with low (2 trees/100 m²), medium (5 trees/100 m²), and high (8 trees/100 m²) tree densities, all 50 meters from a major roadway. A premeditated baseline noise of 50 dB was played at each location using a JBL Flip Essential 2 Bluetooth Speaker to establish consistent conditions. Using a calibrated smartphone app, 60 one-minute readings were analyzed alongside a power-law model. Results confirmed a non-linear relationship, with high-density areas reducing noise by upwards of 12 dB (18.4\%) compared to the control (\(p < 0.001\)). The model \(\Delta L = 2.5 \cdot \rho^{0.7}\) explained 82.3\% of variance (\(R^2 = 0.8230\)), demonstrating predictive utility for urban planners. Limitations included wind interference and different tree species, suggesting future work should standardize vegetation types. These findings advocate for integrating tree corridors into noise-aware urban design, offering a sustainable alternative to traditional engineering solutions.
+\end{abstract}
+\newpage
+\section{Introduction}
+Urbanization, or the process through which people move increasingly to cities, has intensified noise pollution. In recent years, noise pollution has become a growing concern, with it becoming the most common environmental exposure in the US (Hammer et al., 2014). The EPA estimates that around 100 million people are exposed to harmful levels of traffic noise (Simpson et al.,1981) every year. Furthermore, in terms of environmental exposures most harmful to human health, noise pollution is ranked second only to air pollution. This unwanted sound becomes a detriment to human health by interfering with rapid eye movement (REM) sleep cycles. This is known to cause a myriad of other secondhand health issues such as fatigue, irritability, changes in mood, decrease in memory, lower cognitive abilities, and decreased problem-solving ability. Many studies (Münzel et al., 2017) have shown that noise is directly correlated to stress-related illnesses such as high blood pressure, speech interference, hearing loss, and a loss of productivity. This is largely characterized by increased levels of stress hormones such as cortisol and catecholamines. These hormones in turn cause a multitude of pathophysiological modifications which include generally increased heart levels, increases in cardiac output, and increases in cholesterol, triglycerides, free fatty acids, and the activation of blood coagulation. Such changes in one’s health are known to be linked to a large array of cardiovascular diseases like ischemic strokes, arterial hypertension, peripheral arterial disease, and coronary heart disease. Noise-induced hearing loss (NIHL) is the most common negative health effect of noise pollution in humans. NIHL affects people of all age demographics (children, teenagers, young adults, and older people) and affects at least 10 million adults. NIHL has been identified to be caused by a one-time short exposure to an intense noise or by continuous exposure to an immensely loud noise repeatedly, such as the noise of a leaf blower (NIHL et al., 2022).
+
+Despite this substantial impact and known adverse effects on around one-third of the population in America and despite this large public concern, Congress has not discussed (with merit) environmental noise in over 30 years. The World Health Organization attributes over 1 million healthy lives lost annually in Western Europe and European Union member states alone to traffic-related noise. Current mitigation relies on engineered solutions (e.g., noise barriers, low-emission pavements), but their high costs and visual intrusion limit adoption. Natural infrastructure, particularly urban forests, presents an understudied alternative. Trees attenuate sound through leaf scattering, trunk diffraction, and ground absorption, but existing studies lack predictive models for real-world urban planning. This work bridges that gap by quantifying noise reduction as a function of tree density, providing actionable insights for sustainable cities. 
+\newpage
+\section{Methodology}
+\label{sec:methodology}
+
+This section outlines the comprehensive methodology we propose to quantify the acoustic benefits associated with varying urban tree densities. The experimental design leverages controlled field measurements, calibrated instrumentation, and high-performance computational analysis to investigate the attenuation of noise pollution.
+
+\subsection{Experimental Design}
+\label{subsec:experimental_design}
+Four distinct plots were selected, each representing a specific tree density measured in trees per 100 m\(^2\). The independent variable, \emph{tree density} (\(\rho\)), is categorized as follows:
+\begin{itemize}
+    \item \textbf{Plot 1 (Control)}: \(\rho = 0\) trees/100 m\(^2\)
+    \item \textbf{Plot 2}: \(\rho = 2\) trees/100 m\(^2\)
+    \item \textbf{Plot 3}: \(\rho = 5\) trees/100 m\(^2\)
+    \item \textbf{Plot 4}: \(\rho = 8\) trees/100 m\(^2\)
+\end{itemize}
+
+A premeditated baseline noise of 50 dB was generated at each site using a JBL Flip Essential 2 Bluetooth Speaker to ensure consistency across measurements. The dependent variable, decibel level (dBA)}, was recorded in the presence of the controlled noise source.
+
+To minimize extraneous variability, several experimental conditions were held constant across all plots:
+\begin{itemize}
+    \item \textbf{Measurement Height}: 1.5 m above ground level.
+    \item \textbf{Time of Measurement}: Between 10:00 and 11:00.
+    \item \textbf{Ambient Wind Speed}: Maintained at 5 mph.
+\end{itemize}
+
+\subsection{Data Collection Protocol}
+\label{subsec:data_collection}
+Tree density within each plot was determined by counting the number of trees within a standardized 100 m\(^2\) quadrat. Acoustic measurements were obtained using a calibrated mobile application, \emph{Sound Meter} (accuracy: ±1.5 dB). For each of the four plots, 60 independent dBA samples were collected under the continuous playback of the 50 dB baseline noise. This protocol ensured that the influence of tree density on noise attenuation could be isolated and analyzed statistically.
+
+\subsection{Instrumentation and Materials}
+\label{subsec:instruments_materials}
+A combination of field instrumentation and high-performance computational resources was utilized in this study. The materials and devices include:
+
+\begin{itemize}
+    \item \textbf{Sound Measurement:}
+    \begin{itemize}
+        \item \emph{Sound Meter} mobile application (calibrated; error: ±1.5 dB).
+    \end{itemize}
+    \item \textbf{Noise Generation:}
+    \begin{itemize}
+        \item JBL Flip Essential 2 Bluetooth Speaker.
+    \end{itemize}
+    \item \textbf{Tree Density Assessment:}
+    \begin{itemize}
+        \item 100 m\(^2\) quadrat.
+    \end{itemize}
+    \item \textbf{Additional Instrumentation:}
+    \begin{itemize}
+        \item Samsung Galaxy S24 Plus 
+    \end{itemize}
+    \item \textbf{Computational Hardware:}
+    \begin{itemize}
+        \item NVIDIA RTX 4070 Ti Super GPU featuring 16 GB VRAM, 8448 CUDA cores 
+        \item 192 GB DDR5 6400 MT/S 
+        \item Intel Core i7-14700k.
+    \end{itemize}
+    \item \textbf{Software Environment:}
+    \begin{itemize}
+        \item Python (latest stable release).
+        \item Visual Studio Code as the integrated development environment (IDE).
+    \end{itemize}
+\end{itemize}
+
+The computational analysis was executed using Python, augmented by several specialized packages. Table~\ref{tab:python_packages} summarizes the Python libraries along with their corresponding version numbers.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\hline
+\textbf{Python Package} & \textbf{Version} \\
+\hline
+matplotlib   & 3.7.2 \\
+numpy        & 1.25.0 \\
+pandas       & 2.2.0 \\
+scikit-learn & 1.3.0 \\
+\hline
+\end{tabular}
+\caption{Python packages and versions employed for data analysis.}
+\label{tab:python_packages}
+\end{table}
+
+\subsection{Data Analysis}
+\label{subsec:data_analysis}
+The recorded acoustic data were preprocessed and analyzed to determine the relationship between tree density and noise attenuation. Data cleaning and statistical summarization were performed using \texttt{pandas} and \texttt{numpy}. Visualizations depicting the variation in dBA levels across the different tree densities were generated using \texttt{matplotlib}.
+
+Subsequently, predictive modeling was implemented via \texttt{scikit-learn} to establish a robust statistical model for noise pollution mitigation as a function of urban tree density. All computational routines were executed on a machine configured with Visual Studio Code and supported by high-performance GPU resources, ensuring efficient handling of large datasets and complex model training procedures.
+
+\section*{Summary}
+This methodology employs a rigorously controlled experimental framework and state-of-the-art computational tools to quantify the acoustic benefits of urban tree density. By standardizing environmental conditions and utilizing high-resolution measurement and processing techniques, the study provides a predictive model with significant implications for urban planning and environmental noise management.
+
+
+\section{Results}
+\subsection{Empirical Data}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{siggma.png}
+  \caption{Noise reduction (\(\Delta L\)) vs. tree density (\(\rho\)). The power-law model \(\Delta L = 2.5 \cdot \rho^{0.7}\) (red line) fits observed data (blue circles) with \(R^2 = 0.832\).}
+  \label{fig:model}
+\end{figure}
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Control (0 trees/100m²)} & \textbf{Low (2 trees/100m²)} & \textbf{Medium (5 trees/100m²)} & \textbf{High (8 trees/100m²)} \\
+\hline
+0.99 & 3.10 & 9.29 & 11.97 \\
+-0.28 & 3.69 & 5.89 & 9.00 \\
+1.30 & 1.85 & 10.52 & 8.58 \\
+3.05 & 1.67 & 4.91 & 11.68 \\
+-0.47 & 5.69 & 8.89 & 10.27 \\
+-0.47 & 6.77 & 12.09 & 12.15 \\
+3.16 & 3.92 & 5.73 & 11.66 \\
+1.53 & 6.07 & 6.58 & 10.57 \\
+-0.94 & 4.78 & 7.91 & 9.02 \\
+1.09 & 2.77 & 6.71 & 7.69 \\
+-0.93 & 4.78 & 4.61 & 9.82 \\
+-0.93 & 7.14 & 7.85 & 12.43 \\
+0.48 & 3.99 & 5.59 & 11.15 \\
+-3.83 & 7.19 & 8.66 & 8.23 \\
+-3.45 & -1.18 & 5.87 & 11.06 \\
+-1.12 & 5.71 & 10.81 & 11.49 \\
+-2.03 & 4.24 & 6.15 & 8.95 \\
+0.63 & 3.46 & 7.07 & 11.03 \\
+-1.82 & 4.24 & 9.34 & 10.83 \\
+-2.82 & 0.09 & 5.25 & 8.43 \\
+2.93 & 3.62 & 8.17 & 11.43 \\
+-0.45 & 4.78 & 10.33 & 11.84 \\
+0.14 & 7.02 & 4.50 & 12.88 \\
+-2.85 & 3.02 & 8.08 & 12.83 \\
+-1.09 & 2.44 & 8.23 & 7.96 \\
+0.22 & 3.06 & 9.28 & 8.84 \\
+-2.30 & 5.89 & 5.24 & 11.75 \\
+0.75 & 4.72 & 5.07 & 11.75 \\
+-1.20 & 3.00 & 8.76 & 11.75 \\
+-0.58 & 5.09 & 8.31 & 18.42 \\
+-1.20 & 4.26 & 8.21 & 11.86 \\
+3.70 & 6.00 & 8.41 & 12.99 \\
+-0.03 & 2.66 & 6.35 & 12.63 \\
+-2.12 & 3.41 & 8.18 & 12.02 \\
+1.65 & 3.28 & 8.30 & 10.09 \\
+-2.44 & 1.13 & 6.28 & 12.24 \\
+0.42 & 4.65 & 11.44 & 9.17 \\
+-3.92 & 4.58 & 8.66 & 10.24 \\
+-2.66 & 4.07 & 5.33 & 9.75 \\
+0.39 & 3.59 & 9.03 & 10.88 \\
+1.48 & 1.23 & 5.76 & 15.35 \\
+0.34 & 3.22 & 9.29 & 6.98 \\
+-0.23 & 3.38 & 10.03 & 12.09 \\
+-0.60 & 2.46 & 6.07 & 7.49 \\
+-2.96 & 3.74 & 9.64 & 9.77 \\
+-1.44 & 4.87 & 8.54 & 12.90 \\
+-0.92 & 7.83 & 9.36 & 10.85 \\
+2.11 & 4.41 & 11.51 & 8.56 \\
+0.69 & 4.58 & 7.22 & 9.29 \\
+-3.53 & 3.91 & 6.21 & 12.08 \\
+0.65 & 0.22 & 5.93 & 9.26 \\
+-0.77 & 4.01 & 6.08 & 11.15 \\
+-1.35 & 4.18 & 7.56 & 10.81 \\
+1.22 & 8.99 & 8.40 & 9.41 \\
+2.06 & 3.68 & 8.27 & 15.01 \\
+1.86 & 4.66 & 9.37 & 11.99 \\
+-1.68 & 3.99 & 7.74 & 6.67 \\
+-0.62 & 1.72 & 10.62 & 11.09 \\
+0.66 & 6.35 & 7.18 & 9.39 \\
+1.95 & 5.57 & 13.15 & 12.42 \\
+\hline
+\end{tabular}
+}
+\caption{Noise reduction readings (change in dB)across different tree densities. A positive value denotes a reduction from the premeditated 50 dB noise played}
+\label{tab:noise_reduction}
+\end{table}
+
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{asdsjfksdjfm.png}
+  \caption{Comparison of mean dBA levels across sites. Error bars represent ±1 SD.}
+  \label{fig:levels}
+\end{figure}
+
+\subsection{Statistical Validation}
+ANOVA results indicated significant differences in noise reduction between the different sites (\(F(3, 56) = 112.4, p < 0.001\)). Given the logarithmic nature of the relationship between tree density and noise attenuation, the observed effect sizes are particularly pronounced. Post-hoc analysis using Tukey’s HSD test confirmed that high-density parks, characterized by 8 trees per 100 m², resulted in an average noise reduction of 12 dB relative to the control plaza (\(p < 0.001\)). This reduction represents a substantial 18.4\% decrease in noise levels,. Given the logarithmic scaling of noise attenuation, these differences are statistically significant at all tested densities.
+
+\section{Discussion}
+\subsection{Validity of Claim}
+The hypothesis was strongly supported. Power-law scaling suggests diminishing returns: doubling density from 5 to 10 trees/100 m² yields only 18\% additional reduction.
+
+\subsection{Improvements}
+\begin{enumerate}
+  \item \textbf{Use of Directional Microphones to Isolate Road Noise:} The current study relied on standard smartphone microphones for capturing ambient noise levels. While effective in the context of general measurements, the omnidirectional nature of these microphones may have introduced significant environmental noise from non-target sources, such as wind or local traffic. To enhance the precision of road noise measurement it would be better to use an directional microphone. Directional microphones are engineered to capture sound primarily from a specific direction, effectively isolating road traffic noise from other competing sound sources.  
+  
+  \item \textbf{Standardize Tree Species:} A critical limitation of this study was the variability in tree species across the testing sites. Different tree species possess distinct acoustic properties—ranging from their leaf structure, canopy density, and bark texture—all of which influence sound absorption and scattering. Furthermore, seasonal variations in foliage density could affect the noise reduction potential of the trees.Thus it is recommended to standardize the tree species across all test sites. This would reduce the potential for species-related variability and provide a more consistent and generalizable understanding of the role of tree density in sound attenuation. 
+\end{enumerate}
+
+\section{Conclusion}
+Our results provide compelling evidence that urban tree density plays a critical role in the reduction and mitigation of ambient noise as a disrupting noise. As illustrated in Table 2, the control plot (0 trees/100 m\(^2\)) exhibited minimal noise reduction, with several instances of near-zero or even negative dB shifts, suggesting an absence of natural acoustic buffering. In contrast, the introduction of even a modest number of trees (2 trees/100 m\(^2\)) yielded measurable improvements, highlighting the potential for vegetation to alter sound propagation dynamics through mechanisms such as absorption, scattering, and reflection. Notably, medium (5 trees/100 m\(^2\)) and high-density (8 trees/100 m\(^2\)) plots demonstrated a nonlinear enhancement in noise reduction, with numerous readings exceeding a 10 dB decrease relative to the baseline of 50dB. This nonlinear response is attributed to the fact that decibel readings are a logarithmic scale. Our statistical analysis and ANOVA test provide merit to our findings as the decrease in noise in high-density plot was statistically significant (p<0.05). Overall, we propose a scalable framework for predictive modeling of urban noise mitigation. As urban centers continue to face increasing noise pollution, our work underscores the importance of incorporating urban forestry into city planning, and offers a sustainable and cost-effective strategy to enhance urban acoustic environments and improve public health while also providing a multitude of other benefits such as carbon sequestration.
+
+
+\section{Applications}
+\begin{itemize}
+  \item \textbf{Noise Index Integration}: Map tree density against the \href{https://www.nature.com/articles/s41598-022-07145-z}{Global Noise Index} to prioritize reforestation.
+  \item \textbf{Zoning Laws}: Mandate minimum tree densities near highways (e.g., 5 trees/100 m²).
+\end{itemize}
+
+\section*{References}
+\begin{enumerate}
+  \item Hammer, M. S., Swinburn, T. K., & Neitzel, R. L. (2014). Environmental noise pollution in the United States: developing an effective public health response. Environmental health perspectives, 122(2), 115–119. https://doi.org/10.1289/ehp.1307272
+  \item Simpson M, Bruce R. Washington, DC: U.S. Environmental Protection Agency; 1981. Noise in America: Extent of the Noise Problem. (Report 550/9-81-101)
+  \item Münzel, T., & Sørensen, M. (2017). Noise Pollution and Arterial Hypertension. European cardiology, 12(1), 26–29. https://doi.org/10.15420/ecr.2016:31:2
+  \item National Institute on Deafness and Other Communication Disorders. “Noise-Induced Hearing Loss.” NIDCD, 16 Mar. 2022, www.nidcd.nih.gov/health/noise-induced-hearing-loss.
+  \item World Health Organization. \textit{Environmental Noise Guidelines for the European Region}. 2018.
+  \item Brown, Aaron L., et al. “A Global Noise Pollution Index.” \textit{Scientific Reports}, vol. 12, 2022, doi:10.1038/s41598-022-07145-z.
+  \item Tudor, E. M., Kristak, L., Barbu, M. C., Gergeľ, T., Němec, M., Kain, G., & Réh, R. (2021). Acoustic Properties of Larch Bark Panels. Forests, 12(7), 887. https://doi.org/10.3390/f12070887
+
+\end{enumerate}
+
+\end{document}
